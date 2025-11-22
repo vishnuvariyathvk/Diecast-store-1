@@ -1,0 +1,72 @@
+{% extends 'store/layouts/main.html' %}
+{% block content %}
+
+{% include 'store/inc/slider.html' %}
+
+<style>
+/* Card */
+.product-card {
+    background: #ffffff;
+    border-radius: 14px;
+    border: 1px solid #f1f1f1;
+    transition: all 0.25s ease;
+}
+
+.product-card:hover {
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    transform: translateY(-5px);
+}
+
+/* Image */
+.product-img {
+    height: 240px;
+    object-fit: cover;
+    border-bottom: 1px solid #eee;
+}
+
+/* Name */
+.product-name {
+    font-size: 18px;
+    color: #222;
+    font-weight: 600;
+}
+
+/* Price */
+.product-price {
+    color: #555;
+    font-size: 17px;
+}
+
+</style>
+
+<div class="container my-5">
+
+    <h3 class="text-center section-title">Trending Products</h3>
+    <p class="text-center text-muted mb-4">The hottest diecast models, built for collectors who demand perfection.</p>
+    <hr>
+
+    <div class="row">
+
+        {% for item in trending_products %}
+        <div class="col-md-4 col-sm-6 product-wrapper d-flex justify-content-center">
+
+            <a href="{% url 'productview' item.category.slug item.slug %}" class="text-decoration-none">
+
+                <div class="card product-card">
+                    <img src="{{ item.product_image.url }}" alt="product" class="product-img w-100">
+
+                    <div class="card-body text-center">
+                        <h4 class="product-name">{{ item.name }}</h4>
+                        <p class="product-price">Rs {{ item.selling_price }}</p>
+                    </div>
+                </div>
+
+            </a>
+
+        </div>
+        {% endfor %}
+
+    </div>
+</div>
+
+{% endblock %}
